@@ -2,9 +2,10 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createAppServer, prepareEdgeSsmlInput } = require('../server.js');
-const vercelHandler = require('../api/index.js');
-const { autoTagText, prepareForFishAudio } = require('../public/js/autotag.js');
+const { createAppServer, prepareEdgeSsmlInput } = require('../lib/backend.js');
+const vercelAutotag = require('../api/autotag.js');
+const vercelHealth = require('../api/health.js');
+const { autoTagText, prepareForFishAudio } = require('../lib/autotag.js');
 
 test('autoTagText detects Bengali crying, laughing, and dramatic pauses accurately', () => {
   const script = [
@@ -102,21 +103,25 @@ test('prepareEdgeSsmlInput escapes XML, strips Fish tags, and converts pauses to
   assert.equal(ssml, 'Hello &amp; &lt;world&gt; <break time="500ms"/> Wait <break time="1800ms"/> end.');
 });
 
-test('Vercel api/index.js handler works with pre-parsed req.body', async () => {
+test('Vercel api/autotag.js and api/health.js handlers work with pre-parsed req.body', async () => {
   let statusCode = 0;
   let headers = {};
   let body = '';
-  const mockReq = {
-    method: 'POST',
-    url: '/api/autotag',
-    headers: { host: 'roman-voice-cloning.vercel.app' },
-    body: { text: 'হাহা! দারুণ খবর!' }
-  };
   const mockRes = {
     writeHead(s, h) { statusCode = s; headers = h; },
     end(b) { body = b; }
   };
-  await vercelHandler(mockReq, mockRes);
+
+  await vercelHealth({ method: 'GET' }, mockRes);
+  assert.equal(statusCode, 200);
+  assert.equal(JSON.parse(body).ok, true);
+
+  await vercelAutotag({
+    method: 'POST',
+    url: '/api/autotag',
+    headers: { host: 'roman-voice-cloning.vercel.app' },
+    body: { text: 'হাহা! দারুণ খবর!' }
+  }, mockRes);
   assert.equal(statusCode, 200);
   const parsed = JSON.parse(body);
   assert.match(parsed.text, /\[laughing\]/);
