@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roman Voice Cloning — AI Voice &amp; Cloning Studio</title>
+  <link rel="icon" type="image/jpeg" href="/assets/roman-avatar.jpg?v=2">
+  <link rel="shortcut icon" type="image/jpeg" href="/assets/roman-avatar.jpg?v=2">
+  <link rel="apple-touch-icon" href="/assets/roman-avatar.jpg?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/voice-studio.css">
+</head>
+<body>
+  <!-- Clean Top Brand Bar (No external promo/social links) -->
+  <header class="vs-topbar">
+    <div class="vs-topbar__inner">
+      <div class="vs-brand">
+        <img src="/assets/roman-avatar.jpg?v=2" alt="Roman Voice Cloning" class="vs-brand__avatar">
+        <div class="vs-brand__text">
+          <div class="vs-brand__name">Roman Voice Cloning</div>
+          <div class="vs-brand__sub">AI Voice &amp; Cloning Studio · Fish Audio Powered</div>
+        </div>
+      </div>
+
+      <div class="vs-topbar__actions">
+        <button type="button" id="vs-open-clone-top" class="vs-tbtn vs-tbtn--primary-soft">
+          <span aria-hidden="true">🎙️</span> Clone Voice
+        </button>
+        <div class="vs-theme-wrap">
+          <label for="vs-theme" class="sr-only">Theme</label>
+          <select id="vs-theme" class="vs-theme-select" aria-label="Select Theme">
+            <option value="dark" selected>🌙 Dark</option>
+            <option value="light">☀️ Light</option>
+            <option value="brand">💠 Brand</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="vs-shell">
+    <!-- Studio Header Row -->
+    <section class="vs-hero" aria-label="Studio Header">
+      <div class="vs-hero__left">
+        <img src="/assets/roman-avatar.jpg?v=2" alt="Roman Miah" class="vs-hero__avatar">
+        <div>
+          <h1 class="vs-hero__title">Roman Voice Cloning</h1>
+          <p class="vs-hero__subtitle">Professional AI Voice Studio · Fish Audio API &amp; Voice ID · Zero-Storage (Browser RAM only)</p>
+        </div>
+      </div>
+      <div class="vs-hero__right">
+        <button type="button" id="vs-open-autotag-settings" class="vs-tbtn vs-tbtn--dark">
+          <span aria-hidden="true">⚙️</span> Auto Tag Settings
+        </button>
+        <button type="button" id="vs-open-clone" class="vs-tbtn vs-tbtn--dark">
+          <span aria-hidden="true">🧬</span> New Voice Clone
+        </button>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Studio Grid -->
+    <div class="vs-grid">
+      <!-- LEFT COLUMN: Script Editor, Auto Tag, Audio Output & History -->
+      <section class="vs-col-left">
+        <div class="vs-card">
+          <div class="vs-card__head">
+            <div class="vs-card__title">
+              <span class="vs-card__icon" aria-hidden="true">🎛️</span>
+              <span>Script editor</span>
+            </div>
+            <span class="vs-net-note">Voice generation requires internet</span>
+          </div>
+
+          <textarea
+            id="vs-text"
+            class="vs-textarea"
+            rows="10"
+            placeholder="Write your Bengali, Hindi or English script here...
+
+Tip: Paste any script and click '✨ Auto Tag' to automatically insert emotions, pauses, laughter &amp; crying cues.
+
+Dialogue mode:
+S1: আসসালামু আলাইকুম। কেমন আছেন?
+S2: ওয়ালাইকুম আসসালাম! আলহামদুলিল্লাহ, ভালো আছি।"
+          ></textarea>
+
+          <!-- Editor Toolbar -->
+          <div class="vs-toolbar">
+            <div class="vs-toolbar__left">
+              <!-- Emotion Popover -->
+              <div class="vs-pop-wrap">
+                <button type="button" id="vs-emotion-btn" class="vs-tbtn vs-tbtn--dark" aria-expanded="false">
+                  <span>Emotion: <strong id="vs-emotion-label">😐 Normal</strong></span>
+                  <span class="vs-caret">▾</span>
+                </button>
+                <div id="vs-emotion-pop" class="vs-popover vs-popover--grid" hidden>
+                  <button type="button" data-emotion="normal" data-label="😐 Normal">😐 Normal</button>
+                  <button type="button" data-emotion="happy" data-label="😊 Happy">😊 Happy</button>
+                  <button type="button" data-emotion="excited" data-label="🤩 Excited">🤩 Excited</button>
+                  <button type="button" data-emotion="sad" data-label="😢 Sad">😢 Sad</button>
+                  <button type="button" data-emotion="angry" data-label="😠 Angry">😠 Angry</button>
+                  <button type="button" data-emotion="fearful" data-label="😨 Fearful">😨 Fearful</button>
+                  <button type="button" data-emotion="surprised" data-label="😲 Surprised">😲 Surprised</button>
+                  <button type="button" data-emotion="sarcastic" data-label="😏 Sarcastic">😏 Sarcastic</button>
+                  <button type="button" data-emotion="curious" data-label="🤔 Curious">🤔 Curious</button>
+                  <button type="button" data-emotion="serious" data-label="🧐 Serious">🧐 Serious</button>
+                  <button type="button" data-emotion="shouting" data-label="📢 Shouting">📢 Shouting</button>
+                  <button type="button" data-emotion="disgusted" data-label="🤢 Disgusted">🤢 Disgusted</button>
+                </div>
+              </div>
+
+              <!-- Insert Pause Popover -->
+              <div class="vs-pop-wrap">
+                <button type="button" id="vs-pause-btn" class="vs-tbtn vs-tbtn--dark" aria-expanded="false">
+                  <span>⏸ Insert Pause</span>
+                  <span class="vs-caret">▾</span>
+                </button>
+                <div id="vs-pause-pop" class="vs-popover" hidden>
+                  <button type="button" data-pause="500">Short pause <span>0.5s</span></button>
+                  <button type="button" data-pause="1000">Medium pause <span>1s</span></button>
+                  <button type="button" data-pause="2000">Long pause <span>2s</span></button>
+                  <button type="button" data-pause="3000">Extra long <span>3s</span></button>
+                </div>
+              </div>
+
+              <!-- ElevenLabs / Cartesia Style Auto Tag -->
+              <button type="button" id="vs-autotag-btn" class="vs-tbtn vs-tbtn--autotag" title="Automatically insert emotion, crying, laughing and pause tags (ElevenLabs Enhance style)">
+                <span>✨ Auto Tag</span>
+              </button>
+
+              <!-- Quick Inline Tag Picker -->
+              <div class="vs-pop-wrap">
+                <button type="button" id="vs-tags-btn" class="vs-tbtn vs-tbtn--dark" aria-expanded="false" title="Insert a specific vocal/emotion tag at cursor">
+                  <span>🏷️ Tags</span>
+                  <span class="vs-caret">▾</span>
+                </button>
+                <div id="vs-tags-pop" class="vs-popover vs-popover--tags" hidden>
+                  <button type="button" data-tag="[laughing]">😂 [laughing]</button>
+                  <button type="button" data-tag="[chuckling]">😄 [chuckling]</button>
+                  <button type="button" data-tag="[giggling]">🤭 [giggling]</button>
+                  <button type="button" data-tag="[sobbing]">😭 [sobbing]</button>
+                  <button type="button" data-tag="[crying loudly]">😢 [crying loudly]</button>
+                  <button type="button" data-tag="[sigh]">😮‍💨 [sigh]</button>
+                  <button type="button" data-tag="[gasp]">😱 [gasp]</button>
+                  <button type="button" data-tag="[whispering]">🤫 [whispering]</button>
+                  <button type="button" data-tag="[excited]">🤩 [excited]</button>
+                  <button type="button" data-tag="[sad]">😔 [sad]</button>
+                  <button type="button" data-tag="[angry]">😡 [angry]</button>
+                  <button type="button" data-tag="[shouting]">📢 [shouting]</button>
+                  <button type="button" data-tag="[curious]">🤔 [curious]</button>
+                  <button type="button" data-tag="[short pause]">⏸ [short pause]</button>
+                  <button type="button" data-tag="[long pause]">⏹ [long pause]</button>
+                </div>
+              </div>
+
+              <button type="button" id="vs-undo-tag" class="vs-tbtn vs-tbtn--dark" hidden title="Undo last Auto Tag">
+                <span>↩ Undo</span>
+              </button>
+
+              <button type="button" id="vs-clear" class="vs-tbtn vs-tbtn--dark">
+                <span>🗑 Clear</span>
+              </button>
+            </div>
+
+            <div class="vs-counter" id="vs-counter">0 characters · 0 words</div>
+          </div>
+
+          <!-- Status Banner -->
+          <div id="vs-status" class="vs-status" hidden></div>
+
+          <!-- Progress Box -->
+          <div id="vs-progress" class="vs-progress" hidden>
+            <div class="vs-progress__top">
+              <div class="vs-progress__left">
+                <span class="vs-progress__icon" id="vs-prog-icon">⏳</span>
+                <div>
+                  <div class="vs-progress__title" id="vs-prog-title">Generating Voice...</div>
+                  <div class="vs-progress__stage" id="vs-prog-stage">Connecting to Fish Audio</div>
+                </div>
+              </div>
+              <span class="vs-progress__pct" id="vs-prog-pct">0%</span>
+            </div>
+            <div class="vs-progress__track">
+              <div class="vs-progress__fill" id="vs-prog-fill" style="width: 0%"></div>
+            </div>
+            <div class="vs-progress__sub" id="vs-prog-sub"></div>
+          </div>
+
+          <!-- Audio Output Player -->
+          <div id="vs-audio" class="vs-audio-box" hidden>
+            <div class="vs-audio-box__head">
+              <span class="vs-part-tag" id="vs-audio-label">Generated Voice</span>
+              <span class="vs-gen-badge" id="vs-audio-badge">Fish Audio · s3-pro-free</span>
+            </div>
+            <audio id="vs-player" class="vs-audio-player" controls></audio>
+            <canvas id="vs-waveform" class="vs-waveform" height="52"></canvas>
+            <div class="vs-playback-row">
+              <span class="vs-playback-label">Playback Speed:</span>
+              <div class="vs-speed-pills">
+                <button type="button" class="vs-pill" data-pbr="0.75">0.75x</button>
+                <button type="button" class="vs-pill is-active" data-pbr="1">1x</button>
+                <button type="button" class="vs-pill" data-pbr="1.25">1.25x</button>
+                <button type="button" class="vs-pill" data-pbr="1.5">1.5x</button>
+              </div>
+            </div>
+            <div class="vs-dl-grid">
+              <a id="vs-dl-audio" class="vs-dl-btn vs-dl-btn--primary" download="roman-voice.mp3">
+                ⬇ Download Voice (.mp3)
+              </a>
+              <button type="button" id="vs-dl-srt" class="vs-dl-btn">
+                💬 Download Subtitles (.srt)
+              </button>
+            </div>
+          </div>
+
+          <!-- History Section -->
+          <div class="vs-history-block">
+            <div class="vs-history-block__head">
+              <h3>🕒 HISTORY — Previously Created Voices (<span id="vs-hist-count">0</span>)</h3>
+              <button type="button" id="vs-hist-clear" class="vs-tbtn vs-tbtn--dark vs-tbtn--sm">Clear All</button>
+            </div>
+            <div id="vs-history" class="vs-history-list">
+              <p class="vs-empty">No saved voices.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDEBAR: Mode, Voices, Sliders & Fish Audio Panel -->
+      <aside class="vs-col-right">
+        <div class="vs-card vs-sidebar-card">
+          <!-- MODE -->
+          <div class="vs-field">
+            <div class="vs-label">MODE</div>
+            <div class="vs-mode-tabs" role="tablist">
+              <button type="button" id="mode-single" class="vs-mode-tab is-active" role="tab" aria-selected="true">
+                🎙 Single Voice
+              </button>
+              <button type="button" id="mode-dialogue" class="vs-mode-tab" role="tab" aria-selected="false">
+                👥 Dialogue
+              </button>
+            </div>
+          </div>
+
+          <!-- SINGLE VOICE SELECT -->
+          <div id="vs-single-wrap" class="vs-field">
+            <label for="vs-voice" class="vs-label">VOICE</label>
+            <select id="vs-voice" class="vs-select"></select>
+            <button type="button" id="vs-preview-btn" class="vs-btn vs-btn--dark vs-btn--full">
+              ▶ Preview Voice
+            </button>
+          </div>
+
+          <!-- DIALOGUE SPEAKERS -->
+          <div id="vs-dialogue-wrap" class="vs-field" hidden>
+            <div class="vs-spk-head">
+              <span class="vs-label">SPEAKERS (S1–S9)</span>
+              <button type="button" id="vs-add-spk" class="vs-tbtn vs-tbtn--dark vs-tbtn--xs">+ Speaker</button>
+            </div>
+            <div id="vs-spk-grid" class="vs-spk-grid"></div>
+          </div>
+
+          <!-- SPEED SLIDER -->
+          <div class="vs-field">
+            <div class="vs-slider-head">
+              <label for="vs-rate" class="vs-label">Speed</label>
+              <span id="vs-rate-val" class="vs-slider-val">0%</span>
+            </div>
+            <input type="range" id="vs-rate" class="vs-range" min="-50" max="100" step="5" value="0">
+          </div>
+
+          <!-- PITCH SLIDER -->
+          <div class="vs-field">
+            <div class="vs-slider-head">
+              <label for="vs-pitch" class="vs-label">Pitch</label>
+              <span id="vs-pitch-val" class="vs-slider-val">0Hz</span>
+            </div>
+            <input type="range" id="vs-pitch" class="vs-range" min="-50" max="50" step="5" value="0">
+          </div>
+
+          <!-- PRIMARY CTA -->
+          <div id="vs-active-engine-pill" class="vs-engine-pill">
+            <span>Active Voice:</span>
+            <strong id="vs-engine-pill-text">Fatima — Female (Bangladesh)</strong>
+          </div>
+          <button type="button" id="vs-go" class="vs-btn vs-btn--primary vs-btn--full vs-btn--lg">
+            🔊 Generate Voice
+          </button>
+
+          <p class="vs-helper-note">
+            Click <strong>✨ Auto Tag</strong> to automatically add emotions, laughter, crying and pauses. Emotion applies globally when no inline tag starts a line. Audio and subtitles stay in browser memory (RAM) only — nothing is saved on our server.
+          </p>
+
+          <!-- FISH AUDIO PANEL -->
+          <details class="vs-fish" open>
+            <summary class="vs-fish__summary">
+              <span class="vs-fish__title">▾ Fish Audio</span>
+              <span id="fish-conn-badge" class="vs-badge" data-state="idle">Not Connected</span>
+            </summary>
+
+            <div class="vs-fish__body">
+              <!-- Active Model Status Card -->
+              <div class="vs-active-card" aria-label="Active Model and Connection Status">
+                <div class="vs-active-card__title">Active Model</div>
+                <div class="vs-active-row">
+                  <span>Model</span>
+                  <select id="fish-api-model" class="vs-mini-select" aria-label="Fish Audio Model">
+                    <option value="s3-pro-free" selected>S3 Pro Free (s3-pro-free)</option>
+                    <option value="s3-pro">S3 Pro (s3-pro)</option>
+                    <option value="drama-3">Drama 3 (drama-3)</option>
+                    <option value="s2.1-pro-free">S2.1 Pro Free (s2.1-pro-free)</option>
+                    <option value="s2.1-pro">S2.1 Pro (s2.1-pro)</option>
+                  </select>
+                </div>
+                <div class="vs-active-row">
+                  <span>Paid Fallback</span>
+                  <button type="button" id="fish-paid-fallback-btn" class="vs-inline-toggle" data-enabled="false">Disabled</button>
+                </div>
+                <div class="vs-active-row">
+                  <span>Latency</span>
+                  <select id="fish-latency-select" class="vs-mini-select" aria-label="Latency">
+                    <option value="balanced" selected>Balanced</option>
+                    <option value="normal">Normal (High Quality)</option>
+                  </select>
+                </div>
+                <div class="vs-active-row">
+                  <span>Key Storage</span>
+                  <strong id="fish-storage-mode">RAM Only</strong>
+                </div>
+                <div class="vs-active-row">
+                  <span>Voice Model</span>
+                  <strong id="fish-active-voice-model" class="vs-blue-val">Provider Default</strong>
+                </div>
+                <div class="vs-active-row" id="fish-credit-row" hidden>
+                  <span>API Credit</span>
+                  <strong id="fish-credit-val" class="vs-green-val">—</strong>
+                </div>
+              </div>
+
+              <!-- API Key Section -->
+              <div class="vs-fish__group">
+                <label for="fish-key" class="vs-label-sm">Fish Audio API Key</label>
+                <div class="vs-input-eye">
+                  <input type="password" id="fish-key" class="vs-input" placeholder="Enter Fish Audio API Key" autocomplete="off">
+                  <button type="button" id="fish-key-toggle" class="vs-eye-btn">Show</button>
+                </div>
+                <div class="vs-btn-row-3">
+                  <button type="button" id="fish-save-key" class="vs-btn vs-btn--primary vs-btn--sm">Use Key</button>
+                  <button type="button" id="fish-check-key" class="vs-btn vs-btn--dark vs-btn--sm">Check Key</button>
+                  <button type="button" id="fish-clear-key" class="vs-btn vs-btn--dark vs-btn--danger-hover vs-btn--sm">Clear Key</button>
+                </div>
+                <div id="fish-status" class="vs-status vs-status--compact" hidden></div>
+                <label class="vs-check">
+                  <input type="checkbox" id="fish-remember-key">
+                  <span>Remember API Key</span>
+                </label>
+              </div>
+
+              <!-- Custom Voice Model ID -->
+              <div class="vs-fish__group">
+                <label for="fish-model" class="vs-label-sm">Voice Model ID (32-char hex)</label>
+                <input type="text" id="fish-model" class="vs-input" placeholder="Enter 32-character Voice ID" maxlength="64" autocomplete="off">
+                <div class="vs-btn-row-2">
+                  <button type="button" id="fish-save-model" class="vs-btn vs-btn--dark vs-btn--sm">Apply Voice</button>
+                  <button type="button" id="fish-restore-model" class="vs-btn vs-btn--dark vs-btn--sm">Restore Default</button>
+                </div>
+                <label class="vs-check">
+                  <input type="checkbox" id="fish-remember-model">
+                  <span>Remember Voice Model</span>
+                </label>
+              </div>
+
+              <!-- Generation Speed & Cache -->
+              <div class="vs-fish__group">
+                <label for="fish-concurrency" class="vs-label-sm">Parallel Requests</label>
+                <select id="fish-concurrency" class="vs-select vs-select--sm">
+                  <option value="1">Sequential — 1 Request</option>
+                  <option value="2">Balanced — 2 Requests</option>
+                  <option value="3">Fast — 3 Requests</option>
+                  <option value="auto" selected>Auto (Adaptive 1–3)</option>
+                </select>
+                <div class="vs-cache-row">
+                  <label class="vs-check">
+                    <input type="checkbox" id="fish-fresh-gen">
+                    <span>Regenerate Fresh</span>
+                  </label>
+                  <button type="button" id="fish-clear-cache" class="vs-btn vs-btn--dark vs-btn--xs">Clear Cache</button>
+                </div>
+              </div>
+
+              <!-- Quick Access Links (Official Fish Audio only) -->
+              <div class="vs-fish__group">
+                <div class="vs-label-sm">Quick Access</div>
+                <div class="vs-quick-links">
+                  <a href="https://fish.audio/app/api-keys" target="_blank" rel="noopener" class="vs-quick-btn vs-quick-btn--primary">Manage API ↗</a>
+                  <a href="https://fish.audio/discovery/" target="_blank" rel="noopener" class="vs-quick-btn vs-quick-btn--dark">Voice Library ↗</a>
+                  <a href="https://fish.audio/" target="_blank" rel="noopener" class="vs-quick-btn vs-quick-btn--dark">Create Fish Audio Account ↗</a>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MODAL: Clone New Voice via Fish Audio -->
+  <div id="clone-modal" class="vs-modal" hidden role="dialog" aria-modal="true" aria-labelledby="clone-modal-title">
+    <div class="vs-modal__backdrop" data-close-modal="clone-modal"></div>
+    <div class="vs-modal__card">
+      <div class="vs-modal__head">
+        <h2 id="clone-modal-title">🧬 Clone New Voice (Fish Audio)</h2>
+        <button type="button" class="vs-modal__close" data-close-modal="clone-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="vs-modal__body">
+        <p class="vs-modal__desc">
+          Upload 10–30 seconds of clean speech (no background music) or record directly to create a private Fish Audio Voice Model ID.
+        </p>
+
+        <div class="vs-fish__group">
+          <label for="clone-title" class="vs-label-sm">Voice Name</label>
+          <input type="text" id="clone-title" class="vs-input" placeholder="e.g. Roman Narration Voice">
+        </div>
+
+        <div class="vs-fish__group">
+          <label for="clone-visibility" class="vs-label-sm">Visibility</label>
+          <select id="clone-visibility" class="vs-select vs-select--sm">
+            <option value="private" selected>Private (Recommended)</option>
+            <option value="unlist">Unlisted</option>
+            <option value="public">Public</option>
+          </select>
+        </div>
+
+        <div class="vs-fish__group">
+          <label for="clone-files" class="vs-label-sm">Upload Reference Audio (.mp3, .wav, .m4a)</label>
+          <input type="file" id="clone-files" class="vs-file-input" accept="audio/*" multiple>
+          <div class="vs-rec-row">
+            <button type="button" id="clone-rec-btn" class="vs-btn vs-btn--dark vs-btn--sm">🎙 Record Microphone</button>
+            <span id="clone-rec-status" class="vs-rec-status">Ready</span>
+          </div>
+          <audio id="clone-rec-preview" controls hidden class="vs-audio-player"></audio>
+        </div>
+
+        <div class="vs-fish__group">
+          <label for="clone-sample-text" class="vs-label-sm">Reference Transcript (Optional, improves accuracy)</label>
+          <textarea id="clone-sample-text" class="vs-textarea vs-textarea--sm" rows="2" placeholder="What was spoken in the audio sample..."></textarea>
+        </div>
+
+        <div id="clone-status" class="vs-status" hidden></div>
+      </div>
+      <div class="vs-modal__foot">
+        <button type="button" class="vs-btn vs-btn--dark" data-close-modal="clone-modal">Cancel</button>
+        <button type="button" id="clone-submit" class="vs-btn vs-btn--primary">Create Cloned Voice</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Auto Tag Settings -->
+  <div id="autotag-modal" class="vs-modal" hidden role="dialog" aria-modal="true" aria-labelledby="autotag-modal-title">
+    <div class="vs-modal__backdrop" data-close-modal="autotag-modal"></div>
+    <div class="vs-modal__card">
+      <div class="vs-modal__head">
+        <h2 id="autotag-modal-title">✨ Auto Tag Settings</h2>
+        <button type="button" class="vs-modal__close" data-close-modal="autotag-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="vs-modal__body">
+        <div class="vs-fish__group">
+          <label for="at-intensity" class="vs-label-sm">Tagging Intensity</label>
+          <select id="at-intensity" class="vs-select vs-select--sm">
+            <option value="subtle" selected>Natural (Voice-Safe — Preserves Cloned Tone)</option>
+            <option value="balanced">Balanced (Moderate Emotion &amp; Pauses)</option>
+            <option value="expressive">Expressive (Rich Storytelling &amp; Pauses)</option>
+          </select>
+        </div>
+
+        <div class="vs-fish__group">
+          <label for="at-provider" class="vs-label-sm">Tagging Engine</label>
+          <select id="at-provider" class="vs-select vs-select--sm">
+            <option value="builtin" selected>Built-in Smart Bengali + English Engine (Free &amp; Instant)</option>
+            <option value="gemini">AI Deep Enhance — Google Gemini API</option>
+            <option value="openai">AI Deep Enhance — OpenAI API</option>
+          </select>
+        </div>
+
+        <div id="at-ai-key-wrap" class="vs-fish__group" hidden>
+          <label for="at-ai-key" class="vs-label-sm">Optional AI Key (for Deep Literary Auto-Tagging)</label>
+          <input type="password" id="at-ai-key" class="vs-input" placeholder="Paste Gemini or OpenAI API Key" autocomplete="off">
+          <p class="vs-helper-note">Stored in browser session only unless remembered. Automatically falls back to the built-in engine if unreachable.</p>
+        </div>
+      </div>
+      <div class="vs-modal__foot">
+        <button type="button" id="at-save-btn" class="vs-btn vs-btn--primary">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/lamejs.iife.js"></script>
+  <script src="/js/autotag.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

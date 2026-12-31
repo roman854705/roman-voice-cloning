@@ -1,0 +1,17 @@
+{
+  "name": "roman-voice-cloning",
+  "version": "1.0.0",
+  "description": "Roman Voice Cloning (রোমান ভয়েস ক্লোনিং) — Fish Audio API Voice Studio & Auto-Tagging Web App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/api-and-autotag.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "msedge-tts": "^2.1.1"
+  }
+}
